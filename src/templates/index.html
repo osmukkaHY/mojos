@@ -14,6 +14,24 @@
     <form action="/" method="get">
       <label for="user_search">Hae viitteitä:</label>
       <input type="search" id="user_search" name="user_search" value="{{ query }}">
+      <p>
+        <label>Viitetyypit:</label>
+        <label>
+          <input type="checkbox" name="reference_type" value="book"
+                 {% if "book" in selected_types %}checked{% endif %}>
+          Kirjat
+        </label>
+        <label>
+          <input type="checkbox" name="reference_type" value="article"
+                 {% if "article" in selected_types %}checked{% endif %}>
+          Artikkelit
+        </label>
+        <label>
+          <input type="checkbox" name="reference_type" value="inproceedings"
+                 {% if "inproceedings" in selected_types %}checked{% endif %}>
+          Konferenssijulkaisut
+        </label>
+      </p>
       <button type="submit">Hae</button>
     </form>
 
