@@ -38,14 +38,20 @@ def index():
     """Render the front page."""
     query = (request.args.get("q") or request.args.get(
         "user_search") or "").strip()
-    if query:
-        books = search_books(query)
-        articles = search_articles(query)
-        inproceedingss = search_inproceedings(query)
-    else:
-        books = get_books()
-        articles = get_articles()
-        inproceedingss = get_inproceedings()
+    selected_types = set(request.args.getlist("reference_type"))
+    show_all_types = not selected_types
+
+    books = []
+    articles = []
+    inproceedingss = []
+    if show_all_types or "book" in selected_types:
+        books = search_books(query) if query else get_books()
+    if show_all_types or "article" in selected_types:
+        articles = search_articles(query) if query else get_articles()
+    if show_all_types or "inproceedings" in selected_types:
+        inproceedingss = (
+            search_inproceedings(query) if query else get_inproceedings()
+        )
 
     bibtex = None
     if request.method == "POST":
@@ -65,6 +71,7 @@ def index():
         articles=articles,
         inproceedings=inproceedingss,
         query=query,
+        selected_types=selected_types,
         bibtex=bibtex
     )
 
