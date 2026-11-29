@@ -3,7 +3,16 @@ from sqlalchemy import text
 from database import db
 
 
-def add_article(db, reference_name: str, title: str, author: str, year: int, journal: str, pages: str, tag: str) -> None:
+def add_article(
+    db,
+    reference_name: str,
+    title: str,
+    author: str,
+    year: int,
+    journal: str,
+    pages: str,
+    tag: str
+) -> None:
     """Adds an article to the database."""
 
     sql = text(
@@ -17,7 +26,7 @@ def get_articles():
     """Gets all articles from the database.
 
     Returns: 
-        A list of dictionaries, each representing an article with keys 'id', 'reference_name', 'title', 'author', 'year', 'journal' and 'pages'.
+        A list of dictionaries, each representing an article with keys 'id', 'reference_name', 'title', 'author', 'year', 'journal', 'pages' and 'tag'.
     """
 
     return db.session.execute(
@@ -73,3 +82,20 @@ def edit_article(
          "author": author, "year": year, "journal": journal, "pages": pages, "tag": tag}
     )
     db.session.commit()
+
+
+def search_articles(query):
+    """Search articles matching query from the database."""
+    pattern = f"%{query}%"
+    return db.session.execute(
+        text("""
+            SELECT id, reference_name, title, author, year, journal, pages, tag
+            FROM Article
+            WHERE lower(reference_name) LIKE lower(:pattern)
+               OR lower(title) LIKE lower(:pattern)
+               OR lower(author) LIKE lower(:pattern)
+               OR lower(journal) LIKE lower(:pattern)
+            ORDER BY id
+        """),
+        {"pattern": pattern},
+    ).mappings().all()
