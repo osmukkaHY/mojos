@@ -3,7 +3,15 @@ from sqlalchemy import text
 from database import db
 
 
-def add_book(db, reference_name: str, title: str, author: str, year: int, publisher: str, tag: str) -> None:
+def add_book(
+    db,
+    reference_name: str,
+    title: str,
+    author: str,
+    year: int,
+    publisher: str,
+    tag: str
+) -> None:
     """Adds a book to the database."""
 
     sql = text(
@@ -17,7 +25,7 @@ def get_books():
     """Gets all books from the database.
 
     Returns: 
-        A list of dictionaries, each representing a book with keys 'id', 'reference_name', 'title', 'author', 'year' and 'publisher'.
+        A list of dictionaries, each representing a book with keys 'id', 'reference_name', 'title', 'author', 'year', 'publisher' and 'tag'.
     """
 
     return db.session.execute(
@@ -59,3 +67,20 @@ def edit_book(db, book_id: int, reference_name: str, title: str, author: str, ye
             "author": author, "year": year, "publisher": publisher, "tag": tag}
     )
     db.session.commit()
+
+
+def search_books(query):
+    """Search books matching query from the database."""
+    pattern = f"%{query}%"
+    return db.session.execute(
+        text("""
+            SELECT id, reference_name, title, author, year, publisher, tag
+            FROM Book
+            WHERE lower(reference_name) LIKE lower(:pattern)
+               OR lower(title) LIKE lower(:pattern)
+               OR lower(author) LIKE lower(:pattern)
+               OR lower(publisher) LIKE lower(:pattern)
+            ORDER BY id
+        """),
+        {"pattern": pattern},
+    ).mappings().all()
