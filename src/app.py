@@ -9,12 +9,15 @@ from models.book import Book  # pylint: disable=unused-import
 from models.article import Article  # pylint: disable=unused-import
 from models.inproceedings import Inproceedings  # pylint: disable=unused-import
 
-from repositories.books import add_book, get_books, get_book, delete_book, edit_book
+from repositories.books import (
+    add_book, get_books, get_book, delete_book, edit_book, search_books
+)
 from repositories.articles import (
-    add_article, get_articles, get_article, delete_article, edit_article
+    add_article, get_articles, get_article, delete_article, edit_article, search_articles
 )
 from repositories.inproceedings import (
-    add_inproceedings, get_inproceedings, get_inproceeding, delete_inproceedings, edit_inproceeding
+    add_inproceedings, get_inproceedings, get_inproceeding,
+    delete_inproceedings, edit_inproceeding, search_inproceedings
 )
 from database import db, create_db
 from validators import parse_year
@@ -33,11 +36,23 @@ create_db(app)
 @app.route("/")
 def index():
     """Render the front page."""
+    query = (request.args.get("q") or request.args.get(
+        "user_search") or "").strip()
+    if query:
+        books = search_books(query)
+        articles = search_articles(query)
+        inproceedingss = search_inproceedings(query)
+    else:
+        books = get_books()
+        articles = get_articles()
+        inproceedingss = get_inproceedings()
+
     return render_template(
         "index.html",
-        books=get_books(),
-        articles=get_articles(),
-        inproceedings=get_inproceedings()
+        books=books,
+        articles=articles,
+        inproceedings=inproceedingss,
+        query=query,
     )
 
 
@@ -66,7 +81,8 @@ def book():
             error_message = str(err)
 
         else:
-            add_book(db, reference_name, title, author, year_int, publisher, tag)
+            add_book(db, reference_name, title,
+                     author, year_int, publisher, tag)
 
     return render_template(
         "book.html",
@@ -345,6 +361,13 @@ def edit_inproceedings_route(inproceedings_id):
         tag=inproceeding_to_edit["tag"],
         error=error_message,
     )
+
+
+@app.route("/search")
+def search():
+    """Search for references in the database."""
+    query = (request.args.get("user_search") or "").strip()
+    return redirect(url_for("index", q=query))
 
 
 if __name__ == '__main__':
