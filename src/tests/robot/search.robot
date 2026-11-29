@@ -11,6 +11,11 @@ Test Setup      Open Search Page
 # Haku löytää myös osittaiset osumat eikä riipu kirjainkoosta.
 # Näytetään vain hakua vastaavat viitteet; jos haulla ei löydy osumia, ei näytetä viitteitä.
 # Tyhjällä haulla näytetään kaikki viitteet.
+# Hakua voi rajata myös viitetyypin mukaan ruksimalla 
+# jos viitetyyppi on valittu, hakusanalla haku palauttaa tulokset vain valitusta viitetyypistä
+# jos viitetyyppiä ei ole valittu, näytetään kaikki viitteet 
+# jos viitetyyppejä on valittu useampi, näytetään kaikki valitut viitetyypit 
+# jos viitetyyppejä on valittu useampi, hakusanalla haku palauttaa tulokset kaikista valituista viitetyypeistä 
 
 *** Test Cases ***
 Search Field Is Visible
@@ -64,6 +69,54 @@ Empty Search Shows All References
     Should Contain    ${results}    ${BOOK_TITLE}
     Should Contain    ${results}    ${ARTICLE_TITLE}
     Should Contain    ${results}    ${CONFERENCE_TITLE}
+
+Book Type Filter Without Text Shows Only Books
+    ${results}=    Search For With Reference Types    ${EMPTY}    book
+    Should Contain    ${results}    ${BOOK_TITLE}
+    Should Not Contain    ${results}    ${ARTICLE_TITLE}
+    Should Not Contain    ${results}    ${CONFERENCE_TITLE}
+
+Article Type Filter Without Text Shows Only Articles
+    ${results}=    Search For With Reference Types    ${EMPTY}    article
+    Should Contain    ${results}    ${ARTICLE_TITLE}
+    Should Not Contain    ${results}    ${BOOK_TITLE}
+    Should Not Contain    ${results}    ${CONFERENCE_TITLE}
+
+Conference Type Filter Without Text Shows Only Conferences
+    ${results}=    Search For With Reference Types    ${EMPTY}    inproceedings
+    Should Contain    ${results}    ${CONFERENCE_TITLE}
+    Should Not Contain    ${results}    ${BOOK_TITLE}
+    Should Not Contain    ${results}    ${ARTICLE_TITLE}
+
+Book Type Filter With Text Shows Only Books
+    ${results}=    Search For With Reference Types    ${RUN_ID}    book
+    Should Contain    ${results}    ${BOOK_TITLE}
+    Should Not Contain    ${results}    ${ARTICLE_TITLE}
+    Should Not Contain    ${results}    ${CONFERENCE_TITLE}
+
+Article Type Filter With Text Shows Only Articles
+    ${results}=    Search For With Reference Types    ${RUN_ID}    article
+    Should Contain    ${results}    ${ARTICLE_TITLE}
+    Should Not Contain    ${results}    ${BOOK_TITLE}
+    Should Not Contain    ${results}    ${CONFERENCE_TITLE}
+
+Conference Type Filter With Text Shows Only Conferencs
+    ${results}=    Search For With Reference Types    ${RUN_ID}    inproceedings
+    Should Contain    ${results}    ${CONFERENCE_TITLE}
+    Should Not Contain    ${results}    ${BOOK_TITLE}
+    Should Not Contain    ${results}    ${ARTICLE_TITLE}
+
+Multiple Type Filters Without Text Show Selected Types
+    ${results}=    Search For With Reference Types    ${EMPTY}    book    article
+    Should Contain    ${results}    ${BOOK_TITLE}
+    Should Contain    ${results}    ${ARTICLE_TITLE}
+    Should Not Contain    ${results}    ${CONFERENCE_TITLE}
+
+Multiple Type Filters With Text Show Selected Types
+    ${results}=    Search For With Reference Types    ${RUN_ID}    article    inproceedings
+    Should Contain    ${results}    ${ARTICLE_TITLE}
+    Should Contain    ${results}    ${CONFERENCE_TITLE}
+    Should Not Contain    ${results}    ${BOOK_TITLE}
 
 Search With No Matches Shows No References
     ${results}=    Search For    ${RUN_ID}NoSuchRecord
@@ -132,6 +185,16 @@ Create Search Fixtures
 Search For
     [Arguments]    ${query}
     Fill Text    input[name="user_search"]    ${query}
+    Click    form[action="/"] button[type="submit"]
+    ${results}=    Get Text    body
+    RETURN    ${results}
+
+Search For With Reference Types
+    [Arguments]    ${query}    @{reference_types}
+    Fill Text    input[name="user_search"]    ${query}
+    FOR    ${reference_type}    IN    @{reference_types}
+        Check Checkbox    input[name="reference_type"][value="${reference_type}"]
+    END
     Click    form[action="/"] button[type="submit"]
     ${results}=    Get Text    body
     RETURN    ${results}
