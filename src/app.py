@@ -63,7 +63,7 @@ def index():
         "index.html",
         books=books,
         articles=articles,
-        inproceedings=inproceedings,
+        inproceedings=inproceedingss,
         query=query,
         bibtex=bibtex
     )
