@@ -1,3 +1,5 @@
+[![codecov](https://codecov.io/gh/osmukkaHY/mojos/graph/badge.svg?token=VIA90JHNUI)](https://codecov.io/gh/osmukkaHY/mojos)
+
 -Linkki backlogiin: https://github.com/users/osmukkaHY/projects/1
 
 -Linkki pelisääntöihin: https://github.com/osmukkaHY/mojos/blob/main/pelisaannot.md
