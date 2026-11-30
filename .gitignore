@@ -3,3 +3,8 @@
 secret.env
 __pycache__/
 *.db
+log.html
+output.xml
+playwright-log.txt
+report.html
+results/
