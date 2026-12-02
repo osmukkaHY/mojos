@@ -5,22 +5,22 @@ from dotenv import load_dotenv
 from flask import Flask, request, render_template, redirect, url_for, abort
 from flask_sqlalchemy import SQLAlchemy  # pylint: disable=unused-import
 
-from models.book import Book  # pylint: disable=unused-import
-from models.article import Article  # pylint: disable=unused-import
-from models.inproceedings import Inproceedings  # pylint: disable=unused-import
-from models.tag import Tag  # pylint: disable=unused-import
+from book.model import Book  # pylint: disable=unused-import
+from article.model import Article  # pylint: disable=unused-import
+from inproceedings.model import Inproceedings  # pylint: disable=unused-import
+from tag.model import Tag  # pylint: disable=unused-import
 
-from repositories.books import (
+from book.repository import (
     add_book, get_books, get_book, delete_book, edit_book, search_books
 )
-from repositories.articles import (
+from article.repository import (
     add_article, get_articles, get_article, delete_article, edit_article, search_articles
 )
-from repositories.inproceedings import (
+from inproceedings.repository import (
     add_inproceedings, get_inproceedings, get_inproceeding,
     delete_inproceedings, edit_inproceeding, search_inproceedings
 )
-from repositories.tags import (
+from tag.repository import (
     add_tag,
     get_tags,
 )
