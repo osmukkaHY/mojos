@@ -8,7 +8,7 @@ from flask_sqlalchemy import SQLAlchemy  # pylint: disable=unused-import
 from book.model import Book  # pylint: disable=unused-import
 from article.model import Article  # pylint: disable=unused-import
 from inproceedings.model import Inproceedings  # pylint: disable=unused-import
-from tag.repository import Tag  # pylint: disable=unused-import
+from tag.model import Tag  # pylint: disable=unused-import
 
 from book.repository import (
     add_book, get_books, get_book, delete_book, edit_book, search_books
