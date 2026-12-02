@@ -1,6 +1,5 @@
 """Main file for reference tool"""
 
-from os import getenv
 from dotenv import load_dotenv
 from flask import (
     abort,
@@ -11,12 +10,11 @@ from flask import (
     url_for,
 )
 from flask_sqlalchemy import SQLAlchemy  # pylint: disable=unused-import
+from os import getenv
 
+
+from database import db, create_db
 from book.model import Book  # pylint: disable=unused-import
-from article.model import Article  # pylint: disable=unused-import
-from inproceedings.model import Inproceedings  # pylint: disable=unused-import
-from tag.model import Tag  # pylint: disable=unused-import
-
 from book.repository import (
     add_book,
     get_book,
@@ -25,6 +23,7 @@ from book.repository import (
     delete_book,
     search_books,
 )
+from article.model import Article  # pylint: disable=unused-import
 from article.repository import (
     add_article,
     get_article,
@@ -33,6 +32,7 @@ from article.repository import (
     delete_article,
     search_articles,
 )
+from inproceedings.model import Inproceedings  # pylint: disable=unused-import
 from inproceedings.repository import (
     add_inproceedings,
     get_inproceeding,
@@ -41,11 +41,11 @@ from inproceedings.repository import (
     delete_inproceedings,
     search_inproceedings,
 )
+from tag.model import Tag  # pylint: disable=unused-import
 from tag.repository import (
     add_tag,
     get_tags,
 )
-from database import db, create_db
 from validators import parse_year
 
 
