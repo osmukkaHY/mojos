@@ -2,7 +2,9 @@
 
 import unittest
 from unittest.mock import patch
-from app import bibtex_format_book, bibtex_format_article, bibtex_format_inproceeding
+from book.format import bibtex_format_book
+from article.format import bibtex_format_article
+from inproceedings.format import bibtex_format_inproceeding
 
 class TestBibtexFormatBook(unittest.TestCase):
     def setUp(self):
@@ -21,19 +23,19 @@ class TestBibtexFormatBook(unittest.TestCase):
     year = {1967},
     publisher = {Test-pub}
 }"""
-        with patch("app.get_book", return_value=self.data):
+        with patch("book.format.get_book", return_value=self.data):
             result = bibtex_format_book(self.data["id"])
 
         self.assertEqual(result["string"], expected_bibtex)
 
     def test_return_dict_reference_type_is_correct(self):
-        with patch("app.get_book", return_value=self.data):
+        with patch("book.format.get_book", return_value=self.data):
             result = bibtex_format_book(self.data["id"])
 
         self.assertEqual(result["reference_type"], "book")
 
     def test_return_dict_reference_id_is_correct(self):
-        with patch("app.get_book", return_value=self.data):
+        with patch("book.format.get_book", return_value=self.data):
             result = bibtex_format_book(self.data["id"])
 
         self.assertEqual(result["reference_id"], self.data["id"])
