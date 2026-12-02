@@ -5,6 +5,7 @@ import os
 import models.book
 import models.article
 import models.inproceedings
+import models.tag
 
 def setup_db():
     """
