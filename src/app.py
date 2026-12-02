@@ -11,14 +11,28 @@ from inproceedings.model import Inproceedings  # pylint: disable=unused-import
 from tag.model import Tag  # pylint: disable=unused-import
 
 from book.repository import (
-    add_book, get_books, get_book, delete_book, edit_book, search_books
+    add_book,
+    get_book,
+    get_books,
+    edit_book,
+    delete_book,
+    search_books,
 )
 from article.repository import (
-    add_article, get_articles, get_article, delete_article, edit_article, search_articles
+    add_article,
+    get_article,
+    get_articles,
+    edit_article,
+    delete_article,
+    search_articles,
 )
 from inproceedings.repository import (
-    add_inproceedings, get_inproceedings, get_inproceeding,
-    delete_inproceedings, edit_inproceeding, search_inproceedings
+    add_inproceedings,
+    get_inproceeding,
+    get_inproceedings,
+    edit_inproceeding,
+    delete_inproceedings,
+    search_inproceedings,
 )
 from tag.repository import (
     add_tag,
