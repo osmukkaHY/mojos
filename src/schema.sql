@@ -30,3 +30,8 @@ CREATE TABLE Inproceedings (
   tag TEXT
 );
 
+CREATE TABLE Tag (
+  id INTEGER PRIMARY KEY,
+  tag_name TEXT NOT NULL
+);
+

@@ -8,6 +8,7 @@ from flask_sqlalchemy import SQLAlchemy  # pylint: disable=unused-import
 from models.book import Book  # pylint: disable=unused-import
 from models.article import Article  # pylint: disable=unused-import
 from models.inproceedings import Inproceedings  # pylint: disable=unused-import
+from models.tag import Tag  # pylint: disable=unused-import
 
 from repositories.books import (
     add_book, get_books, get_book, delete_book, edit_book, search_books
@@ -18,6 +19,10 @@ from repositories.articles import (
 from repositories.inproceedings import (
     add_inproceedings, get_inproceedings, get_inproceeding,
     delete_inproceedings, edit_inproceeding, search_inproceedings
+)
+from repositories.tags import (
+    add_tag,
+    get_tags,
 )
 from database import db, create_db
 from validators import parse_year
@@ -477,6 +482,21 @@ def search():
     """Search for references in the database."""
     query = (request.args.get("user_search") or "").strip()
     return redirect(url_for("index", q=query))
+
+@app.route("/tags", methods=["GET"])
+def tags():
+    tags = get_tags()
+    tag_response = {}
+    for tag in tags:
+        tag_response[tag["id"]] = tag["tag_name"]
+    return tag_response
+
+@app.route("/tags", methods=["POST"])
+def tags():
+    tag_name = request.form.get("tag_name")
+    add_tag(db, tag_name)
+    return {}, 201
+
 
 
 if __name__ == '__main__':
