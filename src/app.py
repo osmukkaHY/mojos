@@ -2,7 +2,14 @@
 
 from os import getenv
 from dotenv import load_dotenv
-from flask import Flask, request, render_template, redirect, url_for, abort
+from flask import (
+    abort,
+    Flask,
+    redirect,
+    render_template,
+    request,
+    url_for,
+)
 from flask_sqlalchemy import SQLAlchemy  # pylint: disable=unused-import
 
 from book.model import Book  # pylint: disable=unused-import
