@@ -492,7 +492,7 @@ def tags():
     return tag_response
 
 @app.route("/tags", methods=["POST"])
-def tags():
+def post_tags():
     tag_name = request.form.get("tag_name")
     add_tag(db, tag_name)
     return {}, 201
