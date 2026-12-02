@@ -12,8 +12,7 @@ from flask import (
 from flask_sqlalchemy import SQLAlchemy  # pylint: disable=unused-import
 from os import getenv
 
-
-from database import db, create_db
+from book.format import bibtex_format_book
 from book.model import Book  # pylint: disable=unused-import
 from book.repository import (
     add_book,
@@ -23,6 +22,7 @@ from book.repository import (
     delete_book,
     search_books,
 )
+from article.format import bibtex_format_article
 from article.model import Article  # pylint: disable=unused-import
 from article.repository import (
     add_article,
@@ -32,6 +32,7 @@ from article.repository import (
     delete_article,
     search_articles,
 )
+from inproceedings.format import bibtex_format_inproceeding
 from inproceedings.model import Inproceedings  # pylint: disable=unused-import
 from inproceedings.repository import (
     add_inproceedings,
@@ -46,6 +47,7 @@ from tag.repository import (
     add_tag,
     get_tags,
 )
+from database import db, create_db
 from validators import parse_year
 
 
@@ -54,8 +56,8 @@ load_dotenv()
 
 app = Flask(__name__)
 app.config["SQLALCHEMY_DATABASE_URI"] = getenv("DATABASE_URI")
-create_db(app)
 db.init_app(app)
+create_db(app)
 
 
 @app.route("/", methods=["GET", "POST"])
@@ -101,59 +103,6 @@ def index():
     )
 
 
-def bibtex_format_book(book_id):
-    """Generates BibTeX-format string for book.
-
-       Returns: a dictionary with the bibtex string, reference type and the reference id 
-    """
-    book_data = get_book(db, book_id)
-
-    bibtex = f"""@book{{{book_data["reference_name"]},
-    author = {{{book_data["author"]}}},
-    title = {{{book_data["title"]}}},
-    year = {{{book_data["year"]}}},
-    publisher = {{{book_data["publisher"]}}}
-}}"""
-
-    return {"string": bibtex, "reference_type": "book", "reference_id": book_data["id"]}
-
-
-def bibtex_format_article(article_id):
-    """Generates BibTeX-format string for article.
-
-       Returns: a dictionary with the bibtex string, reference type and the reference id 
-    """
-    article_data = get_article(db, article_id)
-
-    bibtex = f"""@article{{{article_data["reference_name"]},
-    author = {{{article_data["author"]}}},
-    title = {{{article_data["title"]}}},
-    journal = {{{article_data["journal"]}}},
-    year = {{{article_data["year"]}}},
-    pages = {{{article_data["pages"]}}}
-}}"""
-
-    return {"string": bibtex, "reference_type": "article", "reference_id": article_data["id"]}
-
-
-def bibtex_format_inproceeding(inproceeding_id):
-    """Generates BibTeX-format string for inproceedings.
-
-       Returns: a dictionary with the bibtex string, reference type and the reference id 
-    """
-    inproceeding_data = get_inproceeding(db, inproceeding_id)
-
-    bibtex = f"""@inproceedings{{{inproceeding_data["reference_name"]},
-    author = {{{inproceeding_data["author"]}}},
-    title = {{{inproceeding_data["title"]}}},
-    year = {{{inproceeding_data["year"]}}},
-    series = {{{inproceeding_data["series"]}}},
-    pages = {{{inproceeding_data["pages"]}}}
-}}"""
-
-    return {"string": bibtex, "reference_type": "inproceeding", "reference_id": inproceeding_data["id"]}
-
-
 @app.route("/bibtex")
 def generate_bibtex():
     books = get_books(),
@@ -186,8 +135,6 @@ def generate_bibtex():
                            article_bibtex=article_strings,
                            inproceeding_bibtex=inproceeding_strings,
                            )
-
-
 
 
 @app.route("/book", methods=["GET", "POST"])
@@ -503,6 +450,7 @@ def search():
     query = (request.args.get("user_search") or "").strip()
     return redirect(url_for("index", q=query))
 
+
 @app.route("/tags", methods=["GET"])
 def tags():
     tags = get_tags()
@@ -511,12 +459,12 @@ def tags():
         tag_response[tag["id"]] = tag["tag_name"]
     return tag_response
 
+
 @app.route("/tags", methods=["POST"])
 def post_tags():
     tag_name = request.form.get("tag_name")
     add_tag(db, tag_name)
     return {}, 201
-
 
 
 if __name__ == '__main__':
