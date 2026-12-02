@@ -54,9 +54,8 @@ load_dotenv()
 
 app = Flask(__name__)
 app.config["SQLALCHEMY_DATABASE_URI"] = getenv("DATABASE_URI")
-# app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///database.db"
-db.init_app(app)
 create_db(app)
+db.init_app(app)
 
 
 @app.route("/", methods=["GET", "POST"])
