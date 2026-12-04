@@ -7,9 +7,11 @@ Test Setup      New Page    ${HOME_URL}
 
 *** Test Cases ***
 Only Categories With Results Have Headings
+    ${heading_count}=    Get Element Count    h3
     ${books}=    Get Element Count    text=Lisätyt kirjat:
     ${articles}=    Get Element Count    text=Lisätyt artikkelit:
     ${conferences}=    Get Element Count    text=Lisätyt konferenssijulkaisut:
+    Should Be Equal As Integers    ${heading_count}    1
     Should Be Equal As Integers    ${books}    1
     Should Be Equal As Integers    ${articles}    0
     Should Be Equal As Integers    ${conferences}    0
@@ -26,9 +28,11 @@ Type Filter With No Results Hides All Category Headings
 
 *** Keywords ***
 Check No Category Headings
+    ${heading_count}=    Get Element Count    h3
     ${books}=    Get Element Count    text=Lisätyt kirjat:
     ${articles}=    Get Element Count    text=Lisätyt artikkelit:
     ${conferences}=    Get Element Count    text=Lisätyt konferenssijulkaisut:
+    Should Be Equal As Integers    ${heading_count}    0
     Should Be Equal As Integers    ${books}    0
     Should Be Equal As Integers    ${articles}    0
     Should Be Equal As Integers    ${conferences}    0
