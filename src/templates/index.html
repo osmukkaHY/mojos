@@ -35,6 +35,7 @@
       <button type="submit">Hae</button>
     </form>
 
+    {% if books %}
     <h3 style="margin-top: 2rem;">Lisätyt kirjat:</h3>
     <ul>
     {% for book in books %}
@@ -55,7 +56,9 @@
       {% endif %}
     {% endfor %}
     </ul>
+    {% endif %}
 
+    {% if articles %}
     <h3 style="margin-top: 2rem;">Lisätyt artikkelit:</h3>
     <ul>
     {% for article in articles %}
@@ -76,7 +79,9 @@
       {% endif %}
     {% endfor %}
     </ul>
+    {% endif %}
 
+    {% if inproceedings %}
     <h3 style="margin-top: 2rem;">Lisätyt konferenssijulkaisut:</h3>
     <ul>
     {% for inproceeding in inproceedings %}
@@ -97,5 +102,6 @@
       {% endif %}
     {% endfor %}
     </ul>
+    {% endif %}
   </body>
 </html>
