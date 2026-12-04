@@ -14,20 +14,24 @@
         <input type="text" name="reference_name" value="{% if is_edit %}{{ article.reference_name }}{% else %}{{ reference_name }}{% endif %}" required />
       </p>
       <p>
+        Kirjoittaja: <br />
+        <input type="text" name="author" value="{% if is_edit %}{{ article.author }}{% else %}{{ author }}{% endif %}" required />
+      </p>      
+      <p>
         Nimi: <br />
         <input type="text" name="title" value="{% if is_edit %}{{ article.title }}{% else %}{{ title }}{% endif %}" required />
       </p>
       <p>
-        Kirjoittaja: <br />
-        <input type="text" name="author" value="{% if is_edit %}{{ article.author }}{% else %}{{ author }}{% endif %}" required />
-      </p>
-      <p>
         Julkaisuvuosi: <br />
-        <input type="text" name="year" value="{% if is_edit %}{{ article.year }}{% else %}{{ year }}{% endif %}" required />
+        <input type="number" name="year" value="{% if is_edit %}{{ article.year }}{% else %}{{ year }}{% endif %}" required />
       </p>
       <p>
         Tiedejulkaisu: <br />
         <input type="text" name="journal" value="{% if is_edit %}{{ article.journal }}{% else %}{{ journal }}{% endif %}" required />
+      </p>
+      <p>
+        Vol.: <br /> 
+        <input type="text" name="volume" value="{% if is_edit %}{{ article.volume }}{% else %}{{ volume }}{% endif %}" />
       </p>
       <p>
         Sivut: <br />
