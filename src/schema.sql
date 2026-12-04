@@ -15,6 +15,7 @@ CREATE TABLE Article (
   author TEXT NOT NULL,
   year INTEGER NOT NULL,
   journal TEXT NOT NULL,
+  volume TEXT,
   pages TEXT NOT NULL,
   tag TEXT
 );

@@ -230,6 +230,7 @@ def article():
     author = ""
     year = ""
     journal = ""
+    volume = ""
     pages = ""
     tag = ""
     error_message = None
@@ -240,6 +241,7 @@ def article():
         author = request.form.get("author")
         year = request.form.get("year")
         journal = request.form.get("journal")
+        volume = request.form.get("volume") or None
         pages = request.form.get("pages")
         tag = request.form.get("tag", "")
 
@@ -249,7 +251,7 @@ def article():
             error_message = str(err)
         else:
             add_article(db, reference_name, title,
-                        author, year_int, journal, pages, tag)
+                        author, year_int, journal, pages, tag, volume)
 
     return render_template(
         "article.html",
@@ -258,6 +260,7 @@ def article():
         title=title,
         year=year,
         journal=journal,
+        volume=volume,
         pages=pages,
         tag=tag,
         error=error_message,
@@ -342,6 +345,7 @@ def edit_article_route(article_id):
         author = request.form.get("author")
         year = request.form.get("year")
         journal = request.form.get("journal")
+        volume = request.form.get("volume") or None
         pages = request.form.get("pages")
         tag = request.form.get("tag", "")
 
@@ -351,7 +355,7 @@ def edit_article_route(article_id):
             error_message = str(err)
         else:
             edit_article(db, article_id, reference_name, title, author,
-                         year_int, journal, pages, tag)
+                         year_int, journal, pages, tag, volume)
             return redirect(url_for("index"))
 
         article_to_edit = {
@@ -361,6 +365,7 @@ def edit_article_route(article_id):
             "author": author,
             "year": year,
             "journal": journal,
+            "volume": volume,
             "pages": pages,
             "tag": tag,
         }
@@ -376,6 +381,7 @@ def edit_article_route(article_id):
         title=article_to_edit["title"],
         year=article_to_edit["year"],
         journal=article_to_edit["journal"],
+        volume=article_to_edit["volume"],
         pages=article_to_edit["pages"],
         tag=article_to_edit["tag"],
         error=error_message,
