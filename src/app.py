@@ -1,5 +1,6 @@
 """Main file for reference tool"""
 
+from os import getenv
 from dotenv import load_dotenv
 from flask import (
     abort,
@@ -10,7 +11,6 @@ from flask import (
     url_for,
 )
 from flask_sqlalchemy import SQLAlchemy  # pylint: disable=unused-import
-from os import getenv
 
 from book.format import bibtex_format_book
 from book.model import Book  # pylint: disable=unused-import
@@ -45,6 +45,7 @@ from inproceedings.repository import (
 from tag.model import Tag  # pylint: disable=unused-import
 from tag.repository import (
     add_tag,
+    get_tag_names,
     get_tags,
 )
 from database import db, create_db
@@ -65,6 +66,7 @@ def index():
     """Render the front page."""
     query = (request.args.get("q") or request.args.get(
         "user_search") or "").strip()
+    selected_tag = (request.args.get("tag") or "").strip()
     selected_types = set(request.args.getlist("reference_type"))
     show_all_types = not selected_types
 
@@ -79,6 +81,20 @@ def index():
         inproceedingss = (
             search_inproceedings(query) if query else get_inproceedings()
         )
+
+    if selected_tag:
+        books = [
+            book for book in books
+            if (book["tag"] or "").strip() == selected_tag
+        ]
+        articles = [
+            article for article in articles
+            if (article["tag"] or "").strip() == selected_tag
+        ]
+        inproceedingss = [
+            inproceeding for inproceeding in inproceedingss
+            if (inproceeding["tag"] or "").strip() == selected_tag
+        ]
 
     bibtex = None
     if request.method == "POST":
@@ -97,7 +113,9 @@ def index():
         books=books,
         articles=articles,
         inproceedings=inproceedingss,
+        tags=get_tag_names(),
         query=query,
+        selected_tag=selected_tag,
         selected_types=selected_types,
         bibtex=bibtex
     )
@@ -105,30 +123,32 @@ def index():
 
 @app.route("/bibtex")
 def generate_bibtex():
-    books = get_books(),
-    articles = get_articles(),
-    inproceedings = get_inproceedings(),
+    books = get_books()
+    articles = get_articles()
+    inproceedings = get_inproceedings()
 
     book_bibtexs = []
     book_strings = []
-    for book in books[0]:
+    for book in books:
         formatted_book_string = bibtex_format_book(book["id"])
         book_bibtexs.append(formatted_book_string)
-        book_strings = [bibtex["string"] for bibtex in book_bibtexs] 
+        book_strings = [bibtex["string"] for bibtex in book_bibtexs]
 
     article_bibtexs = []
     article_strings = []
-    for article in articles[0]:
+    for article in articles:
         formatted_article_string = bibtex_format_article(article["id"])
         article_bibtexs.append(formatted_article_string)
-        article_strings = [bibtex["string"] for bibtex in article_bibtexs] 
+        article_strings = [bibtex["string"] for bibtex in article_bibtexs]
 
     inproceeding_bibtexs = []
     inproceeding_strings = []
-    for inproceeding in inproceedings[0]:
-        formatted_inproceeding_string = bibtex_format_inproceeding(inproceeding["id"])
+    for inproceeding in inproceedings:
+        formatted_inproceeding_string = bibtex_format_inproceeding(
+            inproceeding["id"])
         inproceeding_bibtexs.append(formatted_inproceeding_string)
-        inproceeding_strings = [bibtex["string"] for bibtex in inproceeding_bibtexs]
+        inproceeding_strings = [bibtex["string"]
+                                for bibtex in inproceeding_bibtexs]
 
     return render_template("bibtex-export.html",
                            book_bibtex=book_strings,
