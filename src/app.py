@@ -129,21 +129,21 @@ def generate_bibtex():
 
     book_bibtexs = []
     book_strings = []
-    for book in books[0]:
+    for book in books:
         formatted_book_string = bibtex_format_book(book["id"])
         book_bibtexs.append(formatted_book_string)
         book_strings = [bibtex["string"] for bibtex in book_bibtexs]
 
     article_bibtexs = []
     article_strings = []
-    for article in articles[0]:
+    for article in articles:
         formatted_article_string = bibtex_format_article(article["id"])
         article_bibtexs.append(formatted_article_string)
         article_strings = [bibtex["string"] for bibtex in article_bibtexs]
 
     inproceeding_bibtexs = []
     inproceeding_strings = []
-    for inproceeding in inproceedings[0]:
+    for inproceeding in inproceedings:
         formatted_inproceeding_string = bibtex_format_inproceeding(
             inproceeding["id"])
         inproceeding_bibtexs.append(formatted_inproceeding_string)
