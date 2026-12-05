@@ -48,7 +48,7 @@ from tag.repository import (
     get_tags,
 )
 from database import db, create_db
-from validators import parse_year
+from validators import validate_reference
 
 
 load_dotenv()
@@ -156,14 +156,13 @@ def book():
         publisher = request.form.get("publisher")
         tag = request.form.get("tag")
 
-        try:
-            year_int = parse_year(year)
-        except ValueError as err:
-            error_message = str(err)
-
+        fields, errors = validate_reference("book", request.form)
+        if errors:
+            error_message = ". ".join(errors.values())
         else:
-            add_book(db, reference_name, title,
-                     author, year_int, publisher, tag)
+            add_book(db, fields["reference_name"], fields["title"],
+                     fields["author"], fields["year"], fields["publisher"],
+                     tag)
 
     return render_template(
         "book.html",
@@ -199,13 +198,13 @@ def inproceedings():
         pages = request.form.get("pages", "")
         tag = request.form.get("tag", "")
 
-        try:
-            year_int = parse_year(year)
-        except ValueError as err:
-            error_message = str(err)
+        fields, errors = validate_reference("inproceedings", request.form)
+        if errors:
+            error_message = ". ".join(errors.values())
         else:
             add_inproceedings(
-                db, reference_name, title, author, year_int, series, pages, tag
+                db, fields["reference_name"], fields["title"],
+                fields["author"], fields["year"], fields["series"], pages, tag
             )
 
     return render_template(
@@ -245,13 +244,13 @@ def article():
         pages = request.form.get("pages")
         tag = request.form.get("tag", "")
 
-        try:
-            year_int = parse_year(year)
-        except ValueError as err:
-            error_message = str(err)
+        fields, errors = validate_reference("article", request.form)
+        if errors:
+            error_message = ". ".join(errors.values())
         else:
-            add_article(db, reference_name, title,
-                        author, year_int, journal, pages, tag, volume)
+            add_article(db, fields["reference_name"], fields["title"],
+                        fields["author"], fields["year"], fields["journal"],
+                        pages, tag, volume)
 
     return render_template(
         "article.html",
@@ -290,13 +289,13 @@ def edit_book_route(book_id):
         publisher = request.form.get("publisher")
         tag = request.form.get("tag")
 
-        try:
-            year_int = parse_year(year)
-        except ValueError as err:
-            error_message = str(err)
+        fields, errors = validate_reference("book", request.form)
+        if errors:
+            error_message = ". ".join(errors.values())
         else:
-            edit_book(db, book_id, reference_name,
-                      title, author, year_int, publisher, tag)
+            edit_book(db, book_id, fields["reference_name"],
+                      fields["title"], fields["author"], fields["year"],
+                      fields["publisher"], tag)
             return redirect(url_for("index"))
 
         book_to_edit = {
@@ -349,13 +348,13 @@ def edit_article_route(article_id):
         pages = request.form.get("pages")
         tag = request.form.get("tag", "")
 
-        try:
-            year_int = parse_year(year)
-        except ValueError as err:
-            error_message = str(err)
+        fields, errors = validate_reference("article", request.form)
+        if errors:
+            error_message = ". ".join(errors.values())
         else:
-            edit_article(db, article_id, reference_name, title, author,
-                         year_int, journal, pages, tag, volume)
+            edit_article(db, article_id, fields["reference_name"],
+                         fields["title"], fields["author"], fields["year"],
+                         fields["journal"], pages, tag, volume)
             return redirect(url_for("index"))
 
         article_to_edit = {
@@ -411,14 +410,14 @@ def edit_inproceedings_route(inproceedings_id):
         pages = request.form.get("pages", "")
         tag = request.form.get("tag", "")
 
-        try:
-            year_int = parse_year(year)
-        except ValueError as err:
-            error_message = str(err)
+        fields, errors = validate_reference("inproceedings", request.form)
+        if errors:
+            error_message = ". ".join(errors.values())
         else:
             edit_inproceeding(
-                db, inproceedings_id, reference_name, title, author,
-                year_int, series, pages, tag
+                db, inproceedings_id, fields["reference_name"],
+                fields["title"], fields["author"], fields["year"],
+                fields["series"], pages, tag
             )
             return redirect(url_for("index"))
 
