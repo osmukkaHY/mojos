@@ -27,6 +27,27 @@ def get_tags():
     ).mappings().all()
 
 
+def get_tag_names():
+    """Gets distinct tag names from the tag table and references."""
+
+    return db.session.execute(
+        text("""
+            SELECT TRIM(tag_name) AS tag_name FROM Tag
+            WHERE tag_name IS NOT NULL AND TRIM(tag_name) != ''
+            UNION
+            SELECT TRIM(tag) AS tag_name FROM Book
+            WHERE tag IS NOT NULL AND TRIM(tag) != ''
+            UNION
+            SELECT TRIM(tag) AS tag_name FROM Article
+            WHERE tag IS NOT NULL AND TRIM(tag) != ''
+            UNION
+            SELECT TRIM(tag) AS tag_name FROM Inproceedings
+            WHERE tag IS NOT NULL AND TRIM(tag) != ''
+            ORDER BY tag_name
+        """)
+    ).mappings().all()
+
+
 def get_tag(db, tag_id: int):
     """Gets a single tag from the database.
 
@@ -51,4 +72,3 @@ def delete_tag(db, tag_id: int):
         {"id": tag_id}
     )
     db.session.commit()
-

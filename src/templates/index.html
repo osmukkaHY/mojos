@@ -31,6 +31,14 @@
           Konferenssijulkaisut
         </label>
       </p>
+      <p>
+        <select name="tag">
+          <option value="">Valitse tagi</option>
+          {% for tag in tags %}
+            <option value="{{ tag['tag_name'] }}" {% if tag['tag_name'] == selected_tag %}selected{% endif %}>{{ tag['tag_name'] }}</option>
+          {% endfor %}
+        </select>
+      </p>
       <button type="submit">Hae</button>
     </form>
 
