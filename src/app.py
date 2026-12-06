@@ -1,6 +1,8 @@
 """Main file for reference tool"""
 
 from os import getenv
+from urllib.error import URLError
+
 from dotenv import load_dotenv
 from flask import (
     abort,
@@ -49,6 +51,8 @@ from tag.repository import (
     get_tags,
 )
 from database import db, create_db
+from doi.crossref import fetch_crossref_metadata
+from doi.mapping import map_crossref_metadata
 from validators import validate_reference
 
 
@@ -167,6 +171,8 @@ def book():
     year = ""
     publisher = ""
     tag = ""
+    doi = ""
+    doi_lookup_requested = False
     error_message = None
     if request.method == "POST":
         reference_name = request.form.get("reference_name")
@@ -175,14 +181,27 @@ def book():
         year = request.form.get("year")
         publisher = request.form.get("publisher")
         tag = request.form.get("tag")
+        doi = request.form.get("doi", "")
 
-        fields, errors = validate_reference("book", request.form)
-        if errors:
-            error_message = ". ".join(errors.values())
+        doi_lookup_requested = request.form.get("action") == "doi_lookup"
+        if doi_lookup_requested:
+            try:
+                metadata = fetch_crossref_metadata(doi)
+                fields = map_crossref_metadata("book", metadata)
+                author = fields.get("author", author)
+                title = fields.get("title", title)
+                year = fields.get("year", year)
+                publisher = fields.get("publisher", publisher)
+            except (ValueError, URLError, TimeoutError) as error:
+                error_message = str(error)
         else:
-            add_book(db, fields["reference_name"], fields["title"],
-                     fields["author"], fields["year"], fields["publisher"],
-                     tag)
+            fields, errors = validate_reference("book", request.form)
+            if errors:
+                error_message = ". ".join(errors.values())
+            else:
+                add_book(db, fields["reference_name"], fields["title"],
+                         fields["author"], fields["year"], fields["publisher"],
+                         tag)
 
     return render_template(
         "book.html",
@@ -192,6 +211,8 @@ def book():
         year=year,
         publisher=publisher,
         tag=tag,
+        doi=doi,
+        doi_lookup_requested=doi_lookup_requested,
         error=error_message,
         is_edit=False
     )
@@ -207,6 +228,8 @@ def inproceedings():
     series = ""
     pages = ""
     tag = ""
+    doi = ""
+    doi_lookup_requested = False
     error_message = None
 
     if request.method == "POST":
@@ -217,15 +240,30 @@ def inproceedings():
         series = request.form.get("series", "")
         pages = request.form.get("pages", "")
         tag = request.form.get("tag", "")
+        doi = request.form.get("doi", "")
 
-        fields, errors = validate_reference("inproceedings", request.form)
-        if errors:
-            error_message = ". ".join(errors.values())
+        doi_lookup_requested = request.form.get("action") == "doi_lookup"
+        if doi_lookup_requested:
+            try:
+                metadata = fetch_crossref_metadata(doi)
+                fields = map_crossref_metadata("inproceedings", metadata)
+                author = fields.get("author", author)
+                title = fields.get("title", title)
+                year = fields.get("year", year)
+                series = fields.get("series", series)
+                pages = fields.get("pages", pages)
+            except (ValueError, URLError, TimeoutError) as error:
+                error_message = str(error)
         else:
-            add_inproceedings(
-                db, fields["reference_name"], fields["title"],
-                fields["author"], fields["year"], fields["series"], pages, tag
-            )
+            fields, errors = validate_reference("inproceedings", request.form)
+            if errors:
+                error_message = ". ".join(errors.values())
+            else:
+                add_inproceedings(
+                    db, fields["reference_name"], fields["title"],
+                    fields["author"], fields["year"], fields["series"], pages,
+                    tag
+                )
 
     return render_template(
         "inproceeding.html",
@@ -236,6 +274,8 @@ def inproceedings():
         series=series,
         pages=pages,
         tag=tag,
+        doi=doi,
+        doi_lookup_requested=doi_lookup_requested,
         error=error_message,
         is_edit=False,
     )
@@ -252,6 +292,8 @@ def article():
     volume = ""
     pages = ""
     tag = ""
+    doi = ""
+    doi_lookup_requested = False
     error_message = None
 
     if request.method == "POST":
@@ -263,14 +305,29 @@ def article():
         volume = request.form.get("volume") or None
         pages = request.form.get("pages")
         tag = request.form.get("tag", "")
+        doi = request.form.get("doi", "")
 
-        fields, errors = validate_reference("article", request.form)
-        if errors:
-            error_message = ". ".join(errors.values())
+        doi_lookup_requested = request.form.get("action") == "doi_lookup"
+        if doi_lookup_requested:
+            try:
+                metadata = fetch_crossref_metadata(doi)
+                fields = map_crossref_metadata("article", metadata)
+                author = fields.get("author", author)
+                title = fields.get("title", title)
+                year = fields.get("year", year)
+                journal = fields.get("journal", journal)
+                volume = fields.get("volume", volume)
+                pages = fields.get("pages", pages)
+            except (ValueError, URLError, TimeoutError) as error:
+                error_message = str(error)
         else:
-            add_article(db, fields["reference_name"], fields["title"],
-                        fields["author"], fields["year"], fields["journal"],
-                        pages, tag, volume)
+            fields, errors = validate_reference("article", request.form)
+            if errors:
+                error_message = ". ".join(errors.values())
+            else:
+                add_article(db, fields["reference_name"], fields["title"],
+                            fields["author"], fields["year"], fields["journal"],
+                            pages, tag, volume)
 
     return render_template(
         "article.html",
@@ -282,6 +339,8 @@ def article():
         volume=volume,
         pages=pages,
         tag=tag,
+        doi=doi,
+        doi_lookup_requested=doi_lookup_requested,
         error=error_message,
         is_edit=False,
     )
