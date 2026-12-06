@@ -41,6 +41,13 @@
         Tag: <br />
         <input type="text" name="tag" value="{% if is_edit %}{{ article.tag }}{% else %}{{ tag }}{% endif %}" />
       </p>
+      {% if not is_edit %}
+      <h4>Täytä tiedot automaattisesti DOI:n avulla</h4>
+      <p>
+        DOI: <br />
+        <input type="text" name="doi" />
+      </p>
+      {% endif %}
       <input type="submit" value="{% if is_edit %}Päivitä{% else %}Tallenna{% endif %}" />
     </form>
     <p>
