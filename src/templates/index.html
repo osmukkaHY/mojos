@@ -1,6 +1,23 @@
 <!DOCTYPE html>
 
 <html lang="fi">
+<style>
+table {
+  font-family: arial, sans-serif;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+td, th {
+  border: 1px solid #dddddd;
+  text-align: left;
+  padding: 8px;
+}
+
+tr:nth-child(even) {
+  background-color: #dddddd;
+}
+</style>
   <body>
     <h1>Kirjasto</h1>
     <ul>
@@ -44,6 +61,37 @@
 
     {% if books %}
     <h3 style="margin-top: 2rem;">Lisätyt kirjat:</h3>
+    <table>
+      <tr>
+        <th>Toiminnot</th>
+        <th>Referenssinimi</th>
+        <th>Kirjoittaja</th>
+        <th>Kirjan Nimi</th>
+        <th>Julkaisuvuosi</th>
+        <th>Kustantaja</th>
+      </tr>
+      {% for book in books %}
+      <tr>
+        <td>
+          <form action="/book/{{ book.id }}/delete" method="post" style="display: inline;">
+            <button type="submit" onclick="return confirm('Haluatko varmasti poistaa tämän kirjan?')">Poista</button>
+          </form>
+          <form action="/book/{{ book.id }}/edit" method="get" style="display: inline;">
+            <button type="submit">Muokkaa</button>
+          </form>
+          <form action="" method="post" style="display: inline">
+            <input type="hidden" name="book_id" value="{{ book.id }}"/>
+            <button type="submit">Tulosta BibTeX</button>
+          </form>
+        </td>
+        <td>{{ book.reference_name }}</td>
+        <td>{{ book.author }}</td>
+        <td>{{ book.title }}</td>
+        <td>{{ book.year }}</td>
+        <td>{{ book.publisher }}</td>
+      </tr>
+      {% endfor %}
+    </table>
     <ul>
     {% for book in books %}
       <li>{{ book.reference_name }} {{ book.author }}: <em>{{ book.title }}</em> ({{ book.year }}) {{ book.publisher }}
