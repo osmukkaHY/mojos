@@ -27,8 +27,9 @@ Test Pressing Generate Bibtex Prints Bibtex Format With Correct Data
     Fill Text  input[name="tag"]  Bibtex-Data-Tag
     Click  input[type="submit"]
     New Page  ${HOME_URL}
-    Click  xpath=(//li[contains(., 'Bibtex-Data-Ref')]//button[.="Tulosta BibTeX"])[1]
-    ${bibtex}=  Get Text  css=pre
+    Click  xpath=//tr[.//td[normalize-space(.)='Bibtex-Data-Ref']]//button[normalize-space(.)='Tulosta BibTeX']
+    Wait For Elements State  css=dialog#bibtex-dialog  visible
+    ${bibtex}=  Get Text  css=dialog#bibtex-dialog pre#bibtex-text
     Should Contain  ${bibtex}  @book{Bibtex-Data-Ref,
     Should Contain  ${bibtex}  author = {Bibtex-Data-Author}
     Should Contain  ${bibtex}  title = {Bibtex-Data-Title}
