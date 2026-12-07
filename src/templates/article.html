@@ -14,36 +14,50 @@
         <input type="text" name="reference_name" value="{% if is_edit %}{{ article.reference_name }}{% else %}{{ reference_name }}{% endif %}" required />
       </p>
       <p>
+        Kirjoittaja: <br />
+        <input type="text" name="author" value="{% if is_edit %}{{ article.author }}{% else %}{{ author }}{% endif %}" required />
+      </p>      
+      <p>
         Nimi: <br />
         <input type="text" name="title" value="{% if is_edit %}{{ article.title }}{% else %}{{ title }}{% endif %}" required />
       </p>
       <p>
-        Kirjoittaja: <br />
-        <input type="text" name="author" value="{% if is_edit %}{{ article.author }}{% else %}{{ author }}{% endif %}" required />
-      </p>
-      <p>
         Julkaisuvuosi: <br />
-        <input type="text" name="year" value="{% if is_edit %}{{ article.year }}{% else %}{{ year }}{% endif %}" required />
+        <input type="number" name="year" value="{% if is_edit %}{{ article.year }}{% else %}{{ year }}{% endif %}" required />
       </p>
       <p>
         Tiedejulkaisu: <br />
         <input type="text" name="journal" value="{% if is_edit %}{{ article.journal }}{% else %}{{ journal }}{% endif %}" required />
       </p>
       <p>
+        Vol.: <br /> 
+        <input type="text" name="volume" value="{% if is_edit %}{{ article.volume or '' }}{% else %}{{ volume or '' }}{% endif %}" />
+      </p>
+      <p>
         Sivut: <br />
-        <input type="text" name="pages" value="{% if is_edit %}{{ article.pages }}{% else %}{{ pages }}{% endif %}" required />
+        <input type="text" name="pages" value="{% if is_edit %}{{ article.pages }}{% else %}{{ pages }}{% endif %}" />
       </p>
        <p>
         Tag: <br />
         <input type="text" name="tag" value="{% if is_edit %}{{ article.tag }}{% else %}{{ tag }}{% endif %}" />
       </p>
+      {% if not is_edit %}
+      <h4>Täytä tiedot automaattisesti DOI:n avulla</h4>
+      <p>
+        DOI: <br />
+        <input type="text" name="doi" value="{{ doi }}" />
+      </p>
+      <button type="submit" name="action" value="doi_lookup" formnovalidate>
+        Täytä tiedot
+      </button>
+      {% endif %}
       <input type="submit" value="{% if is_edit %}Päivitä{% else %}Tallenna{% endif %}" />
     </form>
     <p>
       <a href="/">Takaisin etusivulle</a>
     </p>
 
-    {% if not error and (author or title or year) and not is_edit %}
+    {% if not error and (author or title or year) and not is_edit and not doi_lookup_requested %}
       <h3>Syötit julkaisun:</h3>
       <p>Kirjoittaja: {{ author }}</p>
       <p>Nimi: {{ title }}</p>

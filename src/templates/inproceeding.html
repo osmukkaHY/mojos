@@ -39,6 +39,16 @@
       Tag: <br />
       <input type="text" name="tag" value="{% if is_edit %}{{ tag }}{% else %}{{ tag }}{% endif %}" />
     </p>
+    {% if not is_edit %}
+    <h4>Täytä tiedot automaattisesti DOI:n avulla</h4>
+    <p>
+      DOI: <br />
+      <input type="text" name="doi" value="{{ doi }}" />
+    </p>
+    <button type="submit" name="action" value="doi_lookup" formnovalidate>
+      Täytä tiedot
+    </button>
+    {% endif %}
     <input type="submit" value="{% if is_edit %}Päivitä{% else %}Lähetä{% endif %}" />
   </form>
   <p>
@@ -46,7 +56,7 @@
 </p>
 
 
-{% if (author or title or year) and not is_edit %}
+{% if (author or title or year) and not is_edit and not doi_lookup_requested %}
   <h3>Syötit julkaisun:</h3>
     <p>Kirjoittaja: {{ author }}</p>
     <p>Nimi: {{ title }}</p>

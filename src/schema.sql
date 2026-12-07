@@ -15,7 +15,8 @@ CREATE TABLE Article (
   author TEXT NOT NULL,
   year INTEGER NOT NULL,
   journal TEXT NOT NULL,
-  pages TEXT NOT NULL,
+  volume TEXT,
+  pages TEXT,
   tag TEXT
 );
 
@@ -25,8 +26,8 @@ CREATE TABLE Inproceedings (
   title TEXT NOT NULL,
   author TEXT NOT NULL,
   year INTEGER NOT NULL,
-  series TEXT NOT NULL,
-  pages TEXT NOT NULL,
+  series TEXT,
+  pages TEXT,
   tag TEXT
 );
 

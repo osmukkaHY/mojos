@@ -17,5 +17,6 @@ class Article(db.Model):
     author: Mapped[str] = mapped_column(Text)
     year: Mapped[int] = mapped_column(Integer)
     journal: Mapped[str] = mapped_column(Text)
+    volume: Mapped[str | None] = mapped_column(Text)
     pages: Mapped[str] = mapped_column(Text)
     tag: Mapped[str] = mapped_column(Text)
