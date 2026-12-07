@@ -17,6 +17,29 @@ td, th {
 tr:nth-child(even) {
   background-color: #dddddd;
 }
+
+#bibtex-dialog {
+  width: min(600px, 90vw);
+  padding: 1.5rem;
+  border: none;
+  border-radius: 8px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+}
+
+#bibtex-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.4);
+}
+
+#bibtex-dialog h2 {
+  margin-top: 0;
+}
+
+#bibtex-text {
+  padding: 1rem;
+  overflow-x: auto;
+  background: #f4f4f4;
+  border-radius: 4px;
+}
 </style>
   <body>
     <h1>Kirjasto</h1>
@@ -169,6 +192,47 @@ tr:nth-child(even) {
       </tr>
       {% endfor %}
     </table>
+    {% endif %}
+
+    {% if bibtex %}
+    <dialog id="bibtex-dialog">
+      <h2>BibTeX</h2>
+      <pre id="bibtex-text">{{ bibtex.string if bibtex.string is defined else bibtex }}</pre>
+      <form method="dialog">
+        <button type="button" id="copy-bibtex">Kopioi</button>
+        <button type="submit">Sulje</button>
+      </form>
+    </dialog>
+    <script>
+      const bibtexDialog = document.getElementById("bibtex-dialog");
+      bibtexDialog.showModal();
+      const copyButton = document.getElementById("copy-bibtex");
+
+      function copyWithSelection(element) {
+        // Fallback for pages that are not served over HTTPS or localhost.
+        const range = document.createRange();
+        range.selectNodeContents(element);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        const ok = document.execCommand("copy");
+        selection.removeAllRanges();
+        return ok;
+      }
+
+      copyButton.addEventListener("click", async () => {
+        const element = document.getElementById("bibtex-text");
+        let ok = false;
+        try {
+          await navigator.clipboard.writeText(element.textContent);
+          ok = true;
+        } catch (error) {
+          ok = copyWithSelection(element);
+        }
+        copyButton.textContent = ok ? "Kopioitu!" : "Kopiointi ei onnistunut";
+        setTimeout(() => { copyButton.textContent = "Kopioi"; }, 2000);
+      });
+    </script>
     {% endif %}
   </body>
 </html>
