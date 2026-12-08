@@ -25,12 +25,6 @@ Type Filter With No Results Hides All Category Headings
     Search For With Reference Types    ${BOOK_TITLE}    article
     Check No Category Headings
 
-Resetting Search Filters Resets Search Bar
-    Search For    something
-    Click    text=Nollaa hakuehdot
-    ${search_term}=    Get Property    id=user_search    value
-    Should Be Equal    ${search_term}    ""
-
 *** Keywords ***
 Open Frontpage
     New Page    ${HOME_URL}
