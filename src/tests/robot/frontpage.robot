@@ -28,7 +28,7 @@ Type Filter With No Results Hides All Category Headings
 Resetting Search Filters Resets Search Bar
     Search For    something
     Click    text=Nollaa hakuehdot
-    ${search_term}=    Get Value    id=user_search
+    ${search_term}=    Get Property    id=user_search    value
     Should Be Equal    ${search_term}    ""
 
 *** Keywords ***
