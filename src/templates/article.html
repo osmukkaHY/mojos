@@ -34,10 +34,6 @@
         <input type="text" size=100 name="volume" value="{% if is_edit %}{{ article.volume or '' }}{% else %}{{ volume or '' }}{% endif %}" />
       </p>
       <p>
-        Vol.: <br /> 
-        <input type="text" name="volume" value="{% if is_edit %}{{ article.volume or '' }}{% else %}{{ volume or '' }}{% endif %}" />
-      </p>
-      <p>
         Sivut: <br />
         <input type="text" name="pages" value="{% if is_edit %}{{ article.pages }}{% else %}{{ pages }}{% endif %}" />
       </p>
