@@ -11,15 +11,15 @@
     <form action="{% if is_edit %}{{ url_for('edit_article_route', article_id=article.id) }}{% else %}{{ url_for('article') }}{% endif %}" method="post">
       <p>
         Viiteavain: <br />
-        <input type="text" name="reference_name" value="{% if is_edit %}{{ article.reference_name }}{% else %}{{ reference_name }}{% endif %}" required />
+        <input type="text" size=100 name="reference_name" value="{% if is_edit %}{{ article.reference_name }}{% else %}{{ reference_name }}{% endif %}" required />
       </p>
       <p>
         Kirjoittaja: <br />
-        <input type="text" name="author" value="{% if is_edit %}{{ article.author }}{% else %}{{ author }}{% endif %}" required />
+        <input type="text" size=100 name="author" value="{% if is_edit %}{{ article.author }}{% else %}{{ author }}{% endif %}" required />
       </p>      
       <p>
         Nimi: <br />
-        <input type="text" name="title" value="{% if is_edit %}{{ article.title }}{% else %}{{ title }}{% endif %}" required />
+        <input type="text" size=100 name="title" value="{% if is_edit %}{{ article.title }}{% else %}{{ title }}{% endif %}" required />
       </p>
       <p>
         Julkaisuvuosi: <br />
@@ -27,7 +27,11 @@
       </p>
       <p>
         Tiedejulkaisu: <br />
-        <input type="text" name="journal" value="{% if is_edit %}{{ article.journal }}{% else %}{{ journal }}{% endif %}" required />
+        <input type="text" size=100 name="journal" value="{% if is_edit %}{{ article.journal }}{% else %}{{ journal }}{% endif %}" required />
+      </p>
+      <p>
+        Vol.: <br /> 
+        <input type="text" size=100 name="volume" value="{% if is_edit %}{{ article.volume or '' }}{% else %}{{ volume or '' }}{% endif %}" />
       </p>
       <p>
         Vol.: <br /> 
