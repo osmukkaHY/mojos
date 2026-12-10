@@ -1,7 +1,11 @@
 <!DOCTYPE html>
 
 <html lang="fi">
-<style>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
 table {
   font-family: arial, sans-serif;
   border-collapse: collapse;
@@ -40,7 +44,8 @@ tr:nth-child(even) {
   background: #f4f4f4;
   border-radius: 4px;
 }
-</style>
+  </style>
+</head>
   <body>
     <h1>Kirjasto</h1>
     <ul>
@@ -50,11 +55,13 @@ tr:nth-child(even) {
       <li style="list-style-type: square;"><a href="/bibtex">Generoi bibtex</a></li>
     </ul>
 
-    <form action="/" method="get">
-      <label for="user_search">Hae viitteitä:</label>
-      <input type="search" id="user_search" name="user_search" value="{{ query }}">
-      <p>
-        <label>Viitetyypit:</label>
+    <form action="/" method="get" class="search-form">
+      <div class="search-query">
+        <label for="user_search">Hae viitteitä:</label>
+        <input type="search" id="user_search" name="user_search" value="{{ query }}">
+      </div>
+      <fieldset class="search-types">
+        <legend>Viitetyypit</legend>
         <label>
           <input type="checkbox" name="reference_type" value="book"
                  {% if "book" in selected_types %}checked{% endif %}>
@@ -70,17 +77,20 @@ tr:nth-child(even) {
                  {% if "inproceedings" in selected_types %}checked{% endif %}>
           Konferenssijulkaisut
         </label>
-      </p>
-      <p>
-        <select name="tag">
+      </fieldset>
+      <div class="search-tag">
+        <label for="tag">Tagi</label>
+        <select id="tag" name="tag">
           <option value="">Valitse tagi</option>
           {% for tag in tags %}
             <option value="{{ tag['tag_name'] }}" {% if tag['tag_name'] == selected_tag %}selected{% endif %}>{{ tag['tag_name'] }}</option>
           {% endfor %}
         </select>
-      </p>
-      <button type="submit">Hae</button> </br>
-      <a href="/">Nollaa hakuehdot</a>
+      </div>
+      <div class="search-actions">
+        <button type="submit">Hae</button>
+        <a href="/">Nollaa hakuehdot</a>
+      </div>
     </form>
 
     {% if books %}
