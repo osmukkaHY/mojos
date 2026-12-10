@@ -1,72 +1,78 @@
 <!DOCTYPE html>
 
-<html>
+<html lang="fi">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
   <body>
-    <h2>{% if is_edit %}Muokkaa artikkelia{% else %}Lisää artikkeli{% endif %}</h2>
+    <h1 class="page-title page-title--compact">{% if is_edit %}Muokkaa artikkelia{% else %}Lisää artikkeli{% endif %}</h1>
 
     {% if error %}
-    <p style="color: red;">{{ error }}</p>
+    <p class="form-error" role="alert">{{ error }}</p>
     {% endif %}
 
-    <form action="{% if is_edit %}{{ url_for('edit_article_route', article_id=article.id) }}{% else %}{{ url_for('article') }}{% endif %}" method="post">
-      <p>
-        Viiteavain: <br />
-        <input type="text" size=100 name="reference_name" value="{% if is_edit %}{{ article.reference_name }}{% else %}{{ reference_name }}{% endif %}" required />
-      </p>
-      <p>
-        Kirjoittaja: <br />
-        <input type="text" size=100 name="author" value="{% if is_edit %}{{ article.author }}{% else %}{{ author }}{% endif %}" required />
-      </p>      
-      <p>
-        Nimi: <br />
-        <input type="text" size=100 name="title" value="{% if is_edit %}{{ article.title }}{% else %}{{ title }}{% endif %}" required />
-      </p>
-      <p>
-        Julkaisuvuosi: <br />
-        <input type="number" name="year" value="{% if is_edit %}{{ article.year }}{% else %}{{ year }}{% endif %}" required />
-      </p>
-      <p>
-        Tiedejulkaisu: <br />
-        <input type="text" size=100 name="journal" value="{% if is_edit %}{{ article.journal }}{% else %}{{ journal }}{% endif %}" required />
-      </p>
-      <p>
-        Vol.: <br /> 
-        <input type="text" size=100 name="volume" value="{% if is_edit %}{{ article.volume or '' }}{% else %}{{ volume or '' }}{% endif %}" />
-      </p>
-      <p>
-        Sivut: <br />
-        <input type="text" name="pages" value="{% if is_edit %}{{ article.pages }}{% else %}{{ pages }}{% endif %}" />
-      </p>
-       <p>
-        Tag: <br />
-        <input type="text" name="tag" value="{% if is_edit %}{{ article.tag }}{% else %}{{ tag }}{% endif %}" />
-      </p>
+    <form class="reference-form" action="{% if is_edit %}{{ url_for('edit_article_route', article_id=article.id) }}{% else %}{{ url_for('article') }}{% endif %}" method="post">
+      <div class="form-field">
+        <label for="reference_name">Viiteavain</label>
+        <input id="reference_name" type="text" size="100" name="reference_name" value="{% if is_edit %}{{ article.reference_name }}{% else %}{{ reference_name }}{% endif %}" required />
+      </div>
+      <div class="form-field">
+        <label for="author">Kirjoittaja</label>
+        <input id="author" type="text" size="100" name="author" value="{% if is_edit %}{{ article.author }}{% else %}{{ author }}{% endif %}" required />
+      </div>
+      <div class="form-field">
+        <label for="title">Nimi</label>
+        <input id="title" type="text" size="100" name="title" value="{% if is_edit %}{{ article.title }}{% else %}{{ title }}{% endif %}" required />
+      </div>
+      <div class="form-field">
+        <label for="year">Julkaisuvuosi</label>
+        <input id="year" type="number" name="year" value="{% if is_edit %}{{ article.year }}{% else %}{{ year }}{% endif %}" required />
+      </div>
+      <div class="form-field">
+        <label for="journal">Tiedejulkaisu</label>
+        <input id="journal" type="text" size="100" name="journal" value="{% if is_edit %}{{ article.journal }}{% else %}{{ journal }}{% endif %}" required />
+      </div>
+      <div class="form-field">
+        <label for="volume">Vol.</label>
+        <input id="volume" type="text" size="100" name="volume" value="{% if is_edit %}{{ article.volume or '' }}{% else %}{{ volume or '' }}{% endif %}" />
+      </div>
+      <div class="form-field">
+        <label for="pages">Sivut</label>
+        <input id="pages" type="text" name="pages" value="{% if is_edit %}{{ article.pages }}{% else %}{{ pages }}{% endif %}" />
+      </div>
+      <div class="form-field">
+        <label for="tag">Tag</label>
+        <input id="tag" type="text" name="tag" value="{% if is_edit %}{{ article.tag }}{% else %}{{ tag }}{% endif %}" />
+      </div>
       {% if not is_edit %}
-      <h4>Täytä tiedot automaattisesti DOI:n avulla</h4>
-      <p>
-        DOI: <br />
-        <input type="text" name="doi" value="{{ doi }}" />
-      </p>
-      <button type="submit" name="action" value="doi_lookup" formnovalidate>
-        Täytä tiedot
-      </button>
+      <h2 class="form-section-title">Täytä tiedot automaattisesti DOI:n avulla</h2>
+      <div class="form-field">
+        <label for="doi">DOI</label>
+        <input id="doi" type="text" name="doi" value="{{ doi }}" />
+      </div>
       {% endif %}
-      <input type="submit" value="{% if is_edit %}Päivitä{% else %}Tallenna{% endif %}" />
+      <div class="form-actions">
+        {% if not is_edit %}
+        <button class="secondary-button" type="submit" name="action" value="doi_lookup" formnovalidate>
+          Täytä tiedot
+        </button>
+        {% endif %}
+        <input class="primary-button" type="submit" value="{% if is_edit %}Päivitä{% else %}Tallenna{% endif %}" />
+      </div>
     </form>
-    <p>
+    <p class="back-link">
       <a href="/">Takaisin etusivulle</a>
     </p>
 
     {% if not error and (author or title or year) and not is_edit and not doi_lookup_requested %}
-      <h3>Syötit julkaisun:</h3>
+      <section class="form-success">
+      <h2>Syötit julkaisun:</h2>
       <p>Kirjoittaja: {{ author }}</p>
       <p>Nimi: {{ title }}</p>
       <p>Julkaisuvuosi: {{ year }}</p>
+      </section>
     {% endif %}
 
   </body>
