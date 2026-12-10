@@ -1,0 +1,346 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 1.5rem clamp(1rem, 3vw, 2rem);
+  line-height: 1.5;
+}
+
+h1 {
+  margin: 0 0 1.5rem;
+}
+
+.page-title {
+  color: #172b4d;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.page-title--compact {
+  font-size: 1.5rem;
+  letter-spacing: normal;
+  line-height: 1.3;
+}
+
+.page-title::after {
+  display: block;
+  width: 3rem;
+  height: 0.22rem;
+  margin-top: 0.7rem;
+  border-radius: 999px;
+  background: #174ea6;
+  content: "";
+}
+
+h2 {
+  margin: 2rem 0 0.75rem;
+}
+
+.bibtex-page {
+  max-width: 42rem;
+}
+
+.reference-form {
+  display: grid;
+  width: fit-content;
+  max-width: 100%;
+  gap: 1rem;
+  margin: 0;
+  padding: 1.25rem;
+  border: 1px solid #d5dce5;
+  border-radius: 0.75rem;
+  background: #f8fafc;
+}
+
+.form-field {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+}
+
+.form-field label {
+  font-weight: 600;
+}
+
+.form-field input {
+  justify-self: start;
+  width: auto;
+  max-width: 100%;
+  min-height: 2.75rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #aeb8c5;
+  border-radius: 0.4rem;
+  background: #fff;
+  font: inherit;
+}
+
+.form-field input:focus-visible {
+  outline: 3px solid #78a9ff;
+  outline-offset: 2px;
+}
+
+.form-section-title {
+  margin: 0.5rem 0 0;
+  font-size: 1.2rem;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.primary-button,
+.secondary-button {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 1rem;
+  border: 1px solid #174ea6;
+  border-radius: 0.4rem;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.primary-button {
+  background: #174ea6;
+  color: #fff;
+}
+
+.primary-button:hover {
+  border-color: #123d82;
+  background: #123d82;
+}
+
+.secondary-button {
+  border-color: #aeb8c5;
+  background: #fff;
+  color: #243247;
+}
+
+.primary-button:focus-visible,
+.secondary-button:focus-visible {
+  outline: 3px solid #78a9ff;
+  outline-offset: 2px;
+}
+
+.form-error,
+.form-success {
+  max-width: 42rem;
+  margin: 0 0 1rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid #d5dce5;
+  border-radius: 0.6rem;
+}
+
+.form-error {
+  border-color: #e5a5a5;
+  background: #fff4f4;
+  color: #8b1e1e;
+}
+
+.form-success {
+  margin-top: 1.5rem;
+  background: #f2faf5;
+}
+
+.form-success h2 {
+  margin-top: 0;
+}
+
+.back-link {
+  margin: 1rem 0 0;
+}
+
+.back-link a {
+  color: #174ea6;
+}
+
+.bibtex-output {
+  display: block;
+  overflow-x: auto;
+  padding: 1rem;
+  border: 1px solid #d5dce5;
+  border-radius: 0.6rem;
+  background: #f8fafc;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  white-space: pre-line;
+}
+
+form p,
+table {
+  margin-bottom: 1rem;
+}
+
+.main-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.main-actions a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6rem 1rem;
+  border: 1px solid #174ea6;
+  border-radius: 0.4rem;
+  background: #174ea6;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.main-actions a:hover {
+  border-color: #123d82;
+  background: #123d82;
+}
+
+.main-actions a:focus-visible {
+  outline: 3px solid #78a9ff;
+  outline-offset: 2px;
+}
+
+.search-form {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(12rem, 1fr);
+  gap: 1rem;
+  max-width: 52rem;
+  margin: 1.5rem 0 2rem;
+  padding: 1.25rem;
+  border: 1px solid #d5dce5;
+  border-radius: 0.75rem;
+  background: #f8fafc;
+}
+
+.search-query,
+.search-tag {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.search-query,
+.search-types {
+  grid-column: 1 / -1;
+}
+
+.search-types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 0;
+  padding: 0.75rem 1rem 1rem;
+  border: 1px solid #d5dce5;
+  border-radius: 0.5rem;
+}
+
+.search-types legend {
+  padding: 0 0.25rem;
+  font-weight: 600;
+}
+
+.search-types label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.search-form input[type="search"],
+.search-form select {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #aeb8c5;
+  border-radius: 0.4rem;
+  background: #fff;
+  font: inherit;
+}
+
+.search-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-self: end;
+  gap: 0.75rem;
+}
+
+.search-actions button,
+.search-actions a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 1rem;
+  border: 1px solid #174ea6;
+  border-radius: 0.4rem;
+  font: inherit;
+  text-decoration: none;
+}
+
+.search-actions button {
+  background: #174ea6;
+  color: #fff;
+  cursor: pointer;
+}
+
+.search-actions a {
+  border-color: #aeb8c5;
+  background: #fff;
+  color: #243247;
+}
+
+.search-form input:focus-visible,
+.search-form select:focus-visible,
+.search-actions button:focus-visible,
+.search-actions a:focus-visible {
+  outline: 3px solid #78a9ff;
+  outline-offset: 2px;
+}
+
+@media (max-width: 40rem) {
+  .search-form {
+    grid-template-columns: 1fr;
+  }
+
+  .search-query,
+  .search-types {
+    grid-column: auto;
+  }
+
+  .main-actions li {
+    flex: 1 1 11rem;
+  }
+
+  .main-actions a {
+    width: 100%;
+  }
+}
+
+@media (max-width: 52rem) {
+  .reference-form {
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+  }
+
+  .reference-form .form-field {
+    min-width: 0;
+  }
+
+  .reference-form .form-field input[size] {
+    justify-self: stretch;
+    width: 100%;
+    min-width: 0;
+  }
+}
