@@ -327,3 +327,20 @@ table {
     width: 100%;
   }
 }
+
+@media (max-width: 52rem) {
+  .reference-form {
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+  }
+
+  .reference-form .form-field {
+    min-width: 0;
+  }
+
+  .reference-form .form-field input[size] {
+    justify-self: stretch;
+    width: 100%;
+    min-width: 0;
+  }
+}
