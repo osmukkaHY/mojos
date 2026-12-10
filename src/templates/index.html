@@ -7,7 +7,6 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
   <style>
 table {
-  font-family: arial, sans-serif;
   border-collapse: collapse;
   width: 100%;
 }
@@ -48,11 +47,11 @@ tr:nth-child(even) {
 </head>
   <body>
     <h1>Kirjasto</h1>
-    <ul>
+    <ul class="main-actions">
       <li><a href="/book">Lisää kirja</a></li>
       <li><a href="/inproceedings">Lisää konferenssijulkaisu</a></li>
       <li><a href="/article">Lisää artikkeli</a></li>
-      <li style="list-style-type: square;"><a href="/bibtex">Generoi bibtex</a></li>
+      <li><a href="/bibtex">Generoi bibtex</a></li>
     </ul>
 
     <form action="/" method="get" class="search-form">

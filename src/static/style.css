@@ -23,6 +23,39 @@ table {
   margin-bottom: 1rem;
 }
 
+.main-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.main-actions a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6rem 1rem;
+  border: 1px solid #174ea6;
+  border-radius: 0.4rem;
+  background: #174ea6;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.main-actions a:hover {
+  border-color: #123d82;
+  background: #123d82;
+}
+
+.main-actions a:focus-visible {
+  outline: 3px solid #78a9ff;
+  outline-offset: 2px;
+}
+
 .search-form {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(12rem, 1fr);
@@ -127,5 +160,13 @@ table {
   .search-query,
   .search-types {
     grid-column: auto;
+  }
+
+  .main-actions li {
+    flex: 1 1 11rem;
+  }
+
+  .main-actions a {
+    width: 100%;
   }
 }
