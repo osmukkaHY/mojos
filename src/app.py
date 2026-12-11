@@ -127,6 +127,7 @@ def index():
 
 @app.route("/bibtex")
 def generate_bibtex():
+    """Generate BibTeX entries for all references."""
     books = get_books()
     articles = get_articles()
     inproceedings = get_inproceedings()
@@ -537,6 +538,7 @@ def search():
 
 @app.route("/tags", methods=["GET"])
 def tags():
+    """Get all tags."""
     tags = get_tags()
     tag_response = {}
     for tag in tags:
@@ -546,6 +548,7 @@ def tags():
 
 @app.route("/tags", methods=["POST"])
 def post_tags():
+    """Add a new tag."""
     tag_name = request.form.get("tag_name")
     add_tag(db, tag_name)
     return {}, 201
