@@ -4,9 +4,11 @@
 
 -Linkki pelisääntöihin: https://github.com/osmukkaHY/mojos/blob/main/pelisaannot.md
 
-Linkki retrospektiiveihin: https://github.com/osmukkaHY/mojos/blob/main/retro.md
+-Linkki retrospektiiveihin: https://github.com/osmukkaHY/mojos/blob/main/retro.md
 
-Linkki sovellukseen klusterilla https://route-ohjelmistotuotanto-lahiopetus-2026-3.ext.okd-cs-test-0.k8s.cs.helsinki.fi 
+-Linkki sovellukseen klusterilla https://route-ohjelmistotuotanto-lahiopetus-2026-3.ext.okd-cs-test-0.k8s.cs.helsinki.fi 
+
+-Linkki raporttiin: https://github.com/osmukkaHY/mojos/blob/main/Raportti.pdf
 
 
 ## Definition of Done
